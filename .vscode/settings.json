@@ -1,0 +1,23 @@
+{
+  "files.associations": {
+    "*.ts": "typescript",
+    "*.tsx": "typescript"
+  },
+  "[typescript]": {
+    "editor.tabSize": 2,
+    "editor.formatOnPaste": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.formatOnPaste": true,
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "jest.runMode": "on-demand",
+  "typescript.tsserver.experimental.enableProjectDiagnostics": true,
+  "prettier.useEditorConfig": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "cSpell.words": []
+}
