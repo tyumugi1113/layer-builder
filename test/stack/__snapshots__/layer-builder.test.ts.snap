@@ -1,0 +1,361 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`LayerBuilderのテスト Snapshot Test 1`] = `
+{
+  "Parameters": {
+    "BootstrapVersion": {
+      "Default": "/cdk-bootstrap/hnb659fds/version",
+      "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]",
+      "Type": "AWS::SSM::Parameter::Value<String>",
+    },
+  },
+  "Resources": {
+    "LayerBuilderFunctionFE3033CA": {
+      "DependsOn": [
+        "LayerBuilderFunctionServiceRoleDefaultPolicy0E436F23",
+        "LayerBuilderFunctionServiceRoleF1EDB875",
+      ],
+      "Properties": {
+        "Code": {
+          "S3Bucket": "cdk-hnb659fds-assets-111122223333-ap-northeast-1",
+          "S3Key": "HASH-REPLACED.zip",
+        },
+        "Description": "LayerBuilderFunction",
+        "Handler": "lambda_function.lambda_handler",
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "LayerBuilderLogGroup7CB18293",
+          },
+        },
+        "MemorySize": 1024,
+        "Role": {
+          "Fn::GetAtt": [
+            "LayerBuilderFunctionServiceRoleF1EDB875",
+            "Arn",
+          ],
+        },
+        "Runtime": "python3.13",
+        "Timeout": 900,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "LayerBuilderFunctionServiceRoleDefaultPolicy0E436F23": {
+      "Properties": {
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": [
+                "lambda:PublishLayerVersion",
+                "lambda:ListLayerVersions",
+                "lambda:DeleteLayerVersion",
+              ],
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition",
+                    },
+                    ":lambda:ap-northeast-1:111122223333:layer:*",
+                  ],
+                ],
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "PolicyName": "LayerBuilderFunctionServiceRoleDefaultPolicy0E436F23",
+        "Roles": [
+          {
+            "Ref": "LayerBuilderFunctionServiceRoleF1EDB875",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Policy",
+    },
+    "LayerBuilderFunctionServiceRoleF1EDB875": {
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+              ],
+            ],
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "LayerBuilderLogGroup7CB18293": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "RetentionInDays": 90,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "RequestsLambdaFunction1DE9E952": {
+      "DependsOn": [
+        "RequestsLambdaFunctionServiceRole2F4EC09E",
+        "RequestsLambdaRequestsLambdaLayerA434EA4E",
+      ],
+      "Properties": {
+        "Code": {
+          "S3Bucket": "cdk-hnb659fds-assets-111122223333-ap-northeast-1",
+          "S3Key": "HASH-REPLACED.zip",
+        },
+        "Description": "RequestsLambda",
+        "Handler": "lambda_function.lambda_handler",
+        "Layers": [
+          {
+            "Fn::GetAtt": [
+              "RequestsLambdaRequestsLambdaLayerA434EA4E",
+              "LayerVersionArn",
+            ],
+          },
+        ],
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "RequestsLambdaLogGroupB529B7BA",
+          },
+        },
+        "MemorySize": 1024,
+        "Role": {
+          "Fn::GetAtt": [
+            "RequestsLambdaFunctionServiceRole2F4EC09E",
+            "Arn",
+          ],
+        },
+        "Runtime": "python3.13",
+        "Timeout": 900,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "RequestsLambdaFunctionServiceRole2F4EC09E": {
+      "DependsOn": [
+        "RequestsLambdaRequestsLambdaLayerA434EA4E",
+      ],
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+              ],
+            ],
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "RequestsLambdaLogGroupB529B7BA": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "RetentionInDays": 90,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "RequestsLambdaRequestsLambdaLayerA434EA4E": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "LayerName": "RequestsLambdaLayer",
+        "Requirements": "requests==2.32.5
+",
+        "ServiceToken": {
+          "Fn::GetAtt": [
+            "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventC0F8E1ED",
+            "Arn",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::CustomResource",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventC0F8E1ED": {
+      "DependsOn": [
+        "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventServiceRoleDefaultPolicy706AF931",
+        "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventServiceRole2F34B099",
+      ],
+      "Properties": {
+        "Code": {
+          "S3Bucket": "cdk-hnb659fds-assets-111122223333-ap-northeast-1",
+          "S3Key": "HASH-REPLACED.zip",
+        },
+        "Description": "AWS CDK resource provider framework - onEvent (LayerBuilderStack/RequestsLambda/RequestsLambdaLayerProvider)",
+        "Environment": {
+          "Variables": {
+            "USER_ON_EVENT_FUNCTION_ARN": {
+              "Fn::GetAtt": [
+                "LayerBuilderFunctionFE3033CA",
+                "Arn",
+              ],
+            },
+          },
+        },
+        "Handler": "framework.onEvent",
+        "LoggingConfig": {
+          "ApplicationLogLevel": "FATAL",
+          "LogFormat": "JSON",
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventServiceRole2F34B099",
+            "Arn",
+          ],
+        },
+        "Runtime": "nodejs22.x",
+        "Timeout": 900,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventServiceRole2F34B099": {
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+              ],
+            ],
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventServiceRoleDefaultPolicy706AF931": {
+      "Properties": {
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "lambda:InvokeFunction",
+              "Effect": "Allow",
+              "Resource": [
+                {
+                  "Fn::GetAtt": [
+                    "LayerBuilderFunctionFE3033CA",
+                    "Arn",
+                  ],
+                },
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "LayerBuilderFunctionFE3033CA",
+                          "Arn",
+                        ],
+                      },
+                      ":*",
+                    ],
+                  ],
+                },
+              ],
+            },
+            {
+              "Action": "lambda:GetFunction",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "LayerBuilderFunctionFE3033CA",
+                  "Arn",
+                ],
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "PolicyName": "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventServiceRoleDefaultPolicy706AF931",
+        "Roles": [
+          {
+            "Ref": "RequestsLambdaRequestsLambdaLayerProviderframeworkonEventServiceRole2F34B099",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Policy",
+    },
+  },
+  "Rules": {
+    "CheckBootstrapVersion": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Contains": [
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                  ],
+                  {
+                    "Ref": "BootstrapVersion",
+                  },
+                ],
+              },
+            ],
+          },
+          "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI.",
+        },
+      ],
+    },
+  },
+}
+`;
